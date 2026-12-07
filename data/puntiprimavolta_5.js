@@ -13,7 +13,7 @@ var json_puntiprimavolta_5 = {
       "properties": {
         "Data immissione": "2026-10-18T00:00:00.000Z",
         "Nome": "Centro Storico",
-        "Criticità": "Parte alta abbandonata",
+        "Criticità": "Parte alta abbandonata; Non valorizzato",
         "Proposta": "",
         "Stato proposta": "Comitato CS",
         "Tematica": "Spazi pubblici",
