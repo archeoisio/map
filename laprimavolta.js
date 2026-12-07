@@ -563,7 +563,7 @@ window.renderDetailSlide = function() {
         `;
     }
 
-    const elementoId = props.id || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
+    const elementoId = props.ID || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
 const integraBtnHtml = elementoId
     ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#3498db; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
     : '';
@@ -605,7 +605,7 @@ window.apriFormIntegrazioneScheda = function() {
     if (!detailPanel || !window.currentDetailTableData) return;
 
     const { props, tavoloName } = window.currentDetailTableData;
-    const elementoId = props.id || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
+    const elementoId = props.ID || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
     const nomeElemento = props.Nome || 'Elemento';
     const tematicaElemento = props.Tematica || tavoloName || '';
 
