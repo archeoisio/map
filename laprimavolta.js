@@ -181,13 +181,13 @@ customStyleTag.innerHTML = `
             top: 86px;
             right: 8px;
             width: 200px;
-            font-size: 13px;
+            font-size: 14px;
         }
         #custom-draw-panel:not(.open) {
-            width: 175px;
+            width: 200px;
         }
         .draw-tool-btn {
-            font-size: 13px;
+            font-size: 14px;
         }
     }
 
