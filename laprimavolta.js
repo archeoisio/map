@@ -552,10 +552,10 @@ window.renderDetailSlide = function() {
     let leftAction = (slide > 1) ? `onclick="window.changeDetailSlide(${slide - 1})"` : "";
     let rightAction = (slide < totalPages) ? `onclick="window.changeDetailSlide(${slide + 1})"` : "";
 
-    let navControls = '';
+   let navControls = '';
     if (totalPages > 1) {
         navControls = `
-            <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:auto; padding-top:2px;">
+            <div id="detail-nav-controls" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:auto; padding-top:2px;">
                 <span ${leftAction} title="Pagina precedente" style="${leftArrowStyle} font-size:12px;">⬅️</span>
                 <span style="font-size:11px; color:#666; font-weight:normal;">${slide}/${totalPages}</span>
                 <span ${rightAction} title="Pagina successiva" style="${rightArrowStyle} font-size:12px;">➡️</span>
@@ -610,11 +610,23 @@ window.apriFormIntegrazioneScheda = function() {
     const tematicaElemento = props.Tematica || tavoloName || '';
 
     const formBoxId = 'integrazione-form-box';
+    const navEl = document.getElementById('detail-nav-controls');
     const existingBox = document.getElementById(formBoxId);
+
+    function chiudiFormIntegrazione() {
+        const boxAttuale = document.getElementById(formBoxId);
+        if (boxAttuale) boxAttuale.remove();
+        detailPanel.classList.remove('in-integrazione');
+        if (navEl) navEl.style.display = 'flex';
+    }
+
     if (existingBox) {
-        existingBox.remove();
+        chiudiFormIntegrazione();
         return;
     }
+
+    detailPanel.classList.add('in-integrazione');
+    if (navEl) navEl.style.display = 'none';
 
     const optionsHtml = CAMPI_MODIFICABILI
         .map(campo => `<option value="${escapeHtmlAttr(campo)}">${escapeHtmlAttr(campo)}</option>`)
@@ -635,7 +647,7 @@ window.apriFormIntegrazioneScheda = function() {
     box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <b style="color:#2c3e50;">✏️ Integra elemento — ${escapeHtmlAttr(nomeElemento)}</b>
-            <button type="button" id="int-annulla" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:13px;">✕</button>
+            <button type="button" id="int-annulla" title="Chiudi integrazione" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:22px; line-height:1; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; padding:0;">✕</button>
         </div>
 
         <label for="int-campo" style="display:block; font-size:11px; font-weight:bold; color:#444; margin-bottom:3px;">Campo da integrare:</label>
@@ -674,7 +686,7 @@ window.apriFormIntegrazioneScheda = function() {
     aggiornaAnteprimaCampo();
     selectCampo.onchange = aggiornaAnteprimaCampo;
 
-    document.getElementById('int-annulla').onclick = () => box.remove();
+    document.getElementById('int-annulla').onclick = chiudiFormIntegrazione;
 
     document.getElementById('int-invia').onclick = () => {
         const campoScelto = selectCampo.value;
@@ -709,7 +721,7 @@ window.apriFormIntegrazioneScheda = function() {
         })
         .then(() => {
             alert("Integrazione inviata! Sarà applicata sulla mappa dopo la moderazione.");
-            box.remove();
+            chiudiFormIntegrazione();
         })
         .catch((err) => {
             console.error("Errore invio integrazione:", err);
