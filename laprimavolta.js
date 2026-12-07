@@ -1,4 +1,4 @@
-let map; 
+let map;
 let highlightLayer;
 let selectedLayer = null;
 let allTavoloLayers = [];
@@ -7,8 +7,8 @@ let currentActiveTab = null;
 // URL della Web App di Google Apps Script
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrMO2aMBoOrnjUAzuLG406TYNuUPhzQH0ZgwBYe0fneOUU420gz8GbnrBtAx2WOLeV/exec";
 
-const isMobile = window.innerWidth < 768; 
-const MIN_ZOOM_VISIBLE = isMobile ? 2 : 13; 
+const isMobile = window.innerWidth < 768;
+const MIN_ZOOM_VISIBLE = isMobile ? 2 : 13;
 
 const customStyleTag = document.createElement('style');
 customStyleTag.innerHTML = `
@@ -84,19 +84,19 @@ customStyleTag.innerHTML = `
     }
     /* Posiziona i pulsanti di Leaflet.Draw in alto a destra, distanziati dal bordo */
     .leaflet-right .leaflet-draw.leaflet-control {
-        margin-top: 60px !important; /* Spinge i pulsanti più in basso per non coprire il logo */
+        margin-top: 60px !important;
         margin-right: 10px !important;
     }
     /* ==================== STILE MOBILE ==================== */
-    #custom-bottom-panel { 
-        position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); 
-        width: 100%; max-width: 1000px; max-height: 225px; 
-        background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); 
-        box-shadow: 0 -5px 25px rgba(0,0,0,0.3); transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out; 
-        z-index: 2000; padding: 10px 12px; box-sizing: border-box; text-align: left; 
-        font-family: sans-serif; font-size: 12px; color: #333; 
-        border-top-left-radius: 14px; border-top-right-radius: 14px; 
-        border: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; 
+    #custom-bottom-panel {
+        position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+        width: 100%; max-width: 1000px; max-height: 225px;
+        background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+        box-shadow: 0 -5px 25px rgba(0,0,0,0.3); transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+        z-index: 2000; padding: 10px 12px; box-sizing: border-box; text-align: left;
+        font-family: sans-serif; font-size: 12px; color: #333;
+        border-top-left-radius: 14px; border-top-right-radius: 14px;
+        border: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column;
     }
 
     #custom-bottom-panel:not(.open) {
@@ -123,7 +123,7 @@ customStyleTag.innerHTML = `
         display: inline-block;
         box-sizing: border-box;
         pointer-events: none;
-        transform: translate(-50%, -50%); 
+        transform: translate(-50%, -50%);
     }
 
     /* ==================== DESKTOP STYLES ==================== */
@@ -131,7 +131,7 @@ customStyleTag.innerHTML = `
         #custom-bottom-panel {
             position: fixed;
             top: 37px;
-            left: 0px; 
+            left: 0px;
             bottom: auto;
             transform: none;
             width: 600px !important;
@@ -209,32 +209,32 @@ customStyleTag.innerHTML = `
         }
 
         #custom-bottom-panel .sub-section-title {
-            font-size: 14px !important; 
+            font-size: 14px !important;
         }
-        
+
         #custom-bottom-panel .sidebar-tab-btn {
-            font-size: 14px !important; 
+            font-size: 14px !important;
         }
 
         #feature-detail-panel {
             position: fixed !important;
-            top: 297px !important; 
-            left: 0px !important; 
+            top: 297px !important;
+            left: 0px !important;
             width: 500px !important;
             min-height: 230px !important;
             max-height: 230px !important;
-            border-radius: 12px; 
+            border-radius: 12px;
             overflow-y: auto;
-            background: rgba(255, 255, 255, 0.98); 
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(10px);
-            box-shadow: none !important; 
+            box-shadow: none !important;
             z-index: 2100;
-            padding: 10px 12px; 
-            box-sizing: border-box; 
+            padding: 10px 12px;
+            box-sizing: border-box;
             font-family: sans-serif;
-            font-size: 14px; 
-            color: #333; 
-            display: none; 
+            font-size: 14px;
+            color: #333;
+            display: none;
             flex-direction: column;
             border: 1px solid rgba(0,0,0,0.1);
         }
@@ -287,7 +287,7 @@ customStyleTag.innerHTML = `
     }
 
     #custom-bottom-panel:not(.open) .desktop-main-container { display: none !important; }
-    
+
     .panel-main-header { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; border-bottom: 1px solid #e1e1e1; margin-bottom: 4px; cursor: pointer; user-select: none; width: 100%; position: relative; z-index: 2005; }
     #custom-bottom-panel:not(.open) .panel-main-header { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
@@ -295,10 +295,10 @@ customStyleTag.innerHTML = `
     .sidebar-tab-btn { background: #f1f2f6; border: 1px solid #dcdde1; border-radius: 4px; padding: 4px 6px; font-size: 11px; cursor: pointer; font-weight: bold; color: #57606f; text-align: left; transition: all 0.2s ease; touch-action: manipulation; }
     .sidebar-tab-content { display: none; flex-direction: column; flex-grow: 1; overflow: hidden; height: 100%; }
     .sidebar-tab-content.active { display: flex; }
-    
+
     .panel-scrollable-grid { flex-grow: 1; overflow-x: auto; overflow-y: hidden; display: flex; gap: 8px; padding-bottom: 4px; align-items: flex-start; overscroll-behavior-x: none; -webkit-overflow-scrolling: touch; }
     .feature-vertical-column { display: flex; flex-direction: column; gap: 3px; min-width: 140px; flex-shrink: 0; }
-    
+
     .feature-detail-header {
         display: flex;
         justify-content: space-between;
@@ -416,19 +416,24 @@ customStyleTag.innerHTML = `
 `;
 document.head.appendChild(customStyleTag);
 
-const tavoloColors = { 
-    'ambiente': '#2ecc71', 
-    'cultura': '#e67e22',  
+const tavoloColors = {
+    'ambiente': '#2ecc71',
+    'cultura': '#e67e22',
     'spazi pubblici': '#8e44ad',
-    'salute': '#d63031',        
+    'salute': '#d63031',
     'servizi urbani': '#0984e3',
 };
+
 function getTavoloColor(tavoloName) {
     if (!tavoloName) return '#3b71e6';
     const key = tavoloName.toLowerCase().trim();
-    for (const [k, color] of Object.entries(tavoloColors)) { if (key.includes(k)) return color; }
+    for (const [k, color] of Object.entries(tavoloColors)) {
+        if (key.includes(k)) return color;
+    }
     let hash = 0;
-    for (let i = 0; i < tavoloName.length; i++) { hash = tavoloName.charCodeAt(i) + ((hash << 5) - hash); }
+    for (let i = 0; i < tavoloName.length; i++) {
+        hash = tavoloName.charCodeAt(i) + ((hash << 5) - hash);
+    }
     const palette = ['#3b71e6', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e'];
     return palette[Math.abs(hash) % palette.length];
 }
@@ -438,7 +443,9 @@ function highlightFeature(e) {
     if (layer.setStyle) {
         layer.setStyle({ color: '#ff0000', weight: 2 });
     }
-    if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge && layer.bringToFront) { layer.bringToFront(); }
+    if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge && layer.bringToFront) {
+        layer.bringToFront();
+    }
 }
 
 function resetFeatureStyle(e) {
@@ -457,7 +464,7 @@ function resetFeatureStyle(e) {
 function checkZoomVisibility() {
     if (!map) return;
     const currentZoom = map.getZoom();
-    
+
     if (currentZoom >= MIN_ZOOM_VISIBLE) {
         allTavoloLayers.forEach(l => {
             if (!map.hasLayer(l)) map.addLayer(l);
@@ -485,7 +492,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
 
     const props = layer.feature.properties;
     const standardKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta', 'Tematica'];
-    
+
     const extraFields = [];
     for (const [key, value] of Object.entries(props)) {
         if (!standardKeys.includes(key) && value !== null && value !== '') {
@@ -497,9 +504,12 @@ function showFeatureDetailsOnly(layer, tavoloName) {
     window.currentDetailExtraFields = extraFields;
     window.currentDetailTableData = { props, tavoloName };
 
- window.renderDetailSlide = function() {
+    window.renderDetailSlide();
+}
+
+window.renderDetailSlide = function() {
     const detailPanel = document.getElementById('feature-detail-panel');
-    if (!detailPanel) return;
+    if (!detailPanel || !window.currentDetailTableData) return;
 
     detailPanel.classList.remove('in-integrazione');
 
@@ -507,20 +517,20 @@ function showFeatureDetailsOnly(layer, tavoloName) {
 
     const allFields = [];
     const mainKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta'];
-    
+
     mainKeys.forEach(k => {
         const val = props[k];
         allFields.push({ key: k, value: (val !== null && val !== undefined && val !== '') ? val : 'N/D' });
     });
     const tematicaVal = props['Tematica'] || tavoloName;
     allFields.push({ key: 'Tematica', value: (tematicaVal !== null && tematicaVal !== undefined && tematicaVal !== '') ? tematicaVal : 'N/D' });
-    
+
     const excludedKeys = [...mainKeys, 'Tematica'];
     for (const [key, value] of Object.entries(props)) {
         if (!excludedKeys.includes(key)) {
             allFields.push({
-                key: key, 
-                value: (value !== null && value !== undefined && value !== '') ? value : 'N/D' 
+                key: key,
+                value: (value !== null && value !== undefined && value !== '') ? value : 'N/D'
             });
         }
     }
@@ -534,14 +544,14 @@ function showFeatureDetailsOnly(layer, tavoloName) {
             testHtml += `<tr><th style="width:30%;">${item.key}</th><td style="width:70%; word-break:break-word;">${item.value}</td></tr>`;
         });
         testHtml += `</table>`;
-        
+
         const measureDiv = document.createElement('div');
         measureDiv.style.cssText = 'position:absolute; visibility:hidden; width:296px; font-family:sans-serif; font-size:13px; box-sizing:border-box;';
         measureDiv.innerHTML = testHtml;
         document.body.appendChild(measureDiv);
         const height = measureDiv.offsetHeight;
         document.body.removeChild(measureDiv);
-        
+
         return height;
     };
 
@@ -578,7 +588,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
 
     let leftArrowStyle = (slide > 1) ? "cursor:pointer; opacity:1;" : "cursor:default; opacity:0.3;";
     let rightArrowStyle = (slide < totalPages) ? "cursor:pointer; opacity:1;" : "cursor:default; opacity:0.3;";
-    
+
     let leftAction = (slide > 1) ? `onclick="window.changeDetailSlide(${slide - 1})"` : "";
     let rightAction = (slide < totalPages) ? `onclick="window.changeDetailSlide(${slide + 1})"` : "";
 
@@ -616,7 +626,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
 
 window.changeDetailSlide = function(targetSlide) {
     window.currentDetailSlide = targetSlide;
-    renderDetailSlide();
+    window.renderDetailSlide();
 };
 
 // ==================== INTEGRAZIONE SINGOLA SCHEDA CON SCELTA CAMPO ====================
@@ -631,6 +641,14 @@ function escapeHtmlAttr(str) {
         .replace(/>/g, '&gt;');
 }
 
+function escapeHtmlText(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 window.apriFormIntegrazioneScheda = function() {
     const detailPanel = document.getElementById('feature-detail-panel');
     if (!detailPanel || !window.currentDetailTableData) return;
@@ -641,13 +659,13 @@ window.apriFormIntegrazioneScheda = function() {
     const tematicaElemento = props.Tematica || tavoloName || '';
 
     const formBoxId = 'integrazione-form-box';
-    const navEl = document.getElementById('detail-nav-controls');
     const existingBox = document.getElementById(formBoxId);
 
     function chiudiFormIntegrazione() {
         const boxAttuale = document.getElementById(formBoxId);
         if (boxAttuale) boxAttuale.remove();
         detailPanel.classList.remove('in-integrazione');
+        const navEl = document.getElementById('detail-nav-controls');
         if (navEl) navEl.style.display = 'flex';
     }
 
@@ -657,10 +675,11 @@ window.apriFormIntegrazioneScheda = function() {
     }
 
     detailPanel.classList.add('in-integrazione');
+    const navEl = document.getElementById('detail-nav-controls');
     if (navEl) navEl.style.display = 'none';
 
     const optionsHtml = CAMPI_MODIFICABILI
-        .map(campo => `<option value="${escapeHtmlAttr(campo)}">${escapeHtmlAttr(campo)}</option>`)
+        .map(campo => `<option value="${escapeHtmlAttr(campo)}">${escapeHtmlText(campo)}</option>`)
         .join('');
 
     const box = document.createElement('div');
@@ -678,7 +697,7 @@ window.apriFormIntegrazioneScheda = function() {
 
     box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <b style="color:#2c3e50;">✏️ Integra elemento — ${escapeHtmlAttr(nomeElemento)}</b>
+            <b style="color:#2c3e50;">✏️ Integra elemento — ${escapeHtmlText(nomeElemento)}</b>
             <button type="button" id="int-annulla" title="Chiudi integrazione" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:22px; line-height:1; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; padding:0;">✕</button>
         </div>
 
@@ -708,7 +727,7 @@ window.apriFormIntegrazioneScheda = function() {
         const campoScelto = selectCampo.value;
         const val = props[campoScelto];
         const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore attuale';
-        anteprimaEl.innerHTML = `<b>Attuale (${escapeHtmlAttr(campoScelto)}):</b> ${escapeHtmlAttr(testoVal)}`;
+        anteprimaEl.innerHTML = `<b>Attuale (${escapeHtmlText(campoScelto)}):</b> ${escapeHtmlText(testoVal)}`;
         contenutoEl.placeholder = campoScelto.toLowerCase() === 'allegato'
             ? "Incolla URL o link da aggiungere..."
             : `Scrivi qui l'integrazione per '${campoScelto}'...`;
@@ -772,14 +791,14 @@ const initialBounds = [
 document.addEventListener('DOMContentLoaded', () => {
     const isMobileDevice = window.innerWidth < 768;
 
-    map = L.map('map', { 
-        zoomControl: false, 
-        maxZoom: 28, 
-        minZoom: 4, 
-        zoomSnap: 0.20,  
+    map = L.map('map', {
+        zoomControl: false,
+        maxZoom: 28,
+        minZoom: 4,
+        zoomSnap: 0.20,
         zoomDelta: 0.50,
         wheelDebounceTime: 80,
-        wheelPxPerZoomLevel: 120, 
+        wheelPxPerZoomLevel: 120,
         worldCopyJump: false,
         maxBounds: L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180)),
         maxBoundsViscosity: 1.0,
@@ -795,8 +814,6 @@ document.addEventListener('DOMContentLoaded', () => {
             map.setZoom(13);
         }
     }
-       
-    var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
 
     map.on('zoomend', checkZoomVisibility);
 
@@ -822,28 +839,28 @@ document.addEventListener('DOMContentLoaded', () => {
         interactive: false,
         pane: 'pane_confini_amministrativi',
         style: function(feature) {
-            return { 
-                color: '#000000',      
-                weight: 1,           
-                fill: true,            
-                fillColor: '#b2bec3',  
-                fillOpacity: 0.0       
+            return {
+                color: '#000000',
+                weight: 1,
+                fill: true,
+                fillColor: '#b2bec3',
+                fillOpacity: 0.0
             };
         }
     });
-    
+
     fetch('data/confiniamministrativi.geojson')
-       .then(response => response.json())
-       .then(data => {
-           layer_confini_amministrativi.addData(data);
-           map.addLayer(layer_confini_amministrativi); 
-       });
+        .then(response => response.json())
+        .then(data => {
+            layer_confini_amministrativi.addData(data);
+            map.addLayer(layer_confini_amministrativi);
+        })
+        .catch(err => console.error("Errore caricamento confiniamministrativi.geojson:", err));
 
     map.createPane('pane_comuniprovincia');
     map.getPane('pane_comuniprovincia').style.zIndex = 407;
 
     var layer_comuniprovincia = L.layerGroup();
-    let comuniprovinciaSubLayers = [];
 
     if (!map.getPane('pane_comuniprovincia_labels')) {
         map.createPane('pane_comuniprovincia_labels');
@@ -851,36 +868,36 @@ document.addEventListener('DOMContentLoaded', () => {
         map.getPane('pane_comuniprovincia_labels').style.pointerEvents = 'none';
     }
 
-    let selectedComuneLayer = null; 
-    let currentLabelMarker = null;  
+    let selectedComuneLayer = null;
+    let currentLabelMarker = null;
 
     fetch('data/comuniprovincia.geojson')
-       .then(response => response.json())
-       .then(data => {
-            const geoJsonLayer = L.geoJson(data, {
+        .then(response => response.json())
+        .then(data => {
+            L.geoJson(data, {
                 interactive: true,
                 pane: 'pane_comuniprovincia',
                 style: function(feature) {
-                    return { 
-                        color: '#000000',      
-                        weight: 1,            
-                        fill: true,           
-                        fillColor: '#e74c3c',  
-                        fillOpacity: 0.0      
+                    return {
+                        color: '#000000',
+                        weight: 1,
+                        fill: true,
+                        fillColor: '#e74c3c',
+                        fillOpacity: 0.0
                     };
                 },
                 onEachFeature: function(feature, layer) {
                     layer_comuniprovincia.addLayer(layer);
 
                     const nomeComune = feature.properties['name'] || feature.properties['NAME'] || '';
-                    
+
                     if (nomeComune) {
                         layer.on('click', function(e) {
                             if (selectedComuneLayer) {
-                                selectedComuneLayer.setStyle({ 
-                                    color: '#000000', 
-                                    weight: 1, 
-                                    fillOpacity: 0.0 
+                                selectedComuneLayer.setStyle({
+                                    color: '#000000',
+                                    weight: 1,
+                                    fillOpacity: 0.0
                                 });
                             }
 
@@ -889,9 +906,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             }
 
                             layer.setStyle({
-                                color: '#e74c3c',     
-                                weight: 2.5,          
-                                fillOpacity: 0.15     
+                                color: '#e74c3c',
+                                weight: 2.5,
+                                fillOpacity: 0.15
                             });
 
                             const center = layer.getBounds().getCenter();
@@ -902,12 +919,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                 iconAnchor: [0, 0]
                             });
 
-                            currentLabelMarker = L.marker(center, { 
-                                icon: labelIcon, 
+                            currentLabelMarker = L.marker(center, {
+                                icon: labelIcon,
                                 interactive: false,
                                 pane: 'pane_comuniprovincia_labels'
                             });
-                            
+
                             layer_comuniprovincia.addLayer(currentLabelMarker);
                             selectedComuneLayer = layer;
 
@@ -916,20 +933,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             });
-       });
+        })
+        .catch(err => console.error("Errore caricamento comuniprovincia.geojson:", err));
 
     const contextLayers = [
-        { name: 'Confine Comune', layer: layer_confini_amministrativi }, 
+        { name: 'Confine Comune', layer: layer_confini_amministrativi },
         { name: 'Comuni Provincia', layer: layer_comuniprovincia }
     ];
 
     map.createPane('pane_GoogleSatellite_3'); map.getPane('pane_GoogleSatellite_3').style.zIndex = 402;
-    var layer_GoogleSatellite_3 = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { pane: 'pane_GoogleSatellite_3', minZoom: 1, maxZoom: 28,noWrap: true, keepBuffer: 6, updateWhenIdle: false,
-        updateInterval: 100 });
+    var layer_GoogleSatellite_3 = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        pane: 'pane_GoogleSatellite_3', minZoom: 1, maxZoom: 28, noWrap: true, keepBuffer: 6, updateWhenIdle: false, updateInterval: 100
+    });
 
     map.createPane('pane_OpenStreetMap_4'); map.getPane('pane_OpenStreetMap_4').style.zIndex = 403;
-    var layer_OpenStreetMap_4 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { pane: 'pane_OpenStreetMap_4', minZoom: 1, maxZoom: 28,noWrap: true, keepBuffer: 6, updateWhenIdle: false,
-        updateInterval: 100 });
+    var layer_OpenStreetMap_4 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        pane: 'pane_OpenStreetMap_4', minZoom: 1, maxZoom: 28, noWrap: true, keepBuffer: 6, updateWhenIdle: false, updateInterval: 100
+    });
     map.addLayer(layer_OpenStreetMap_4);
 
     window.atlasCategories = {};
@@ -941,11 +961,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const puntiPerTavolo = {};
-    json_puntiprimavolta_5.features.forEach(f => {
-        const t = f.properties['Tematica'] || 'Altro';
-        if (!puntiPerTavolo[t]) puntiPerTavolo[t] = [];
-        puntiPerTavolo[t].push(f);
-    });
+    if (typeof json_puntiprimavolta_5 !== 'undefined' && Array.isArray(json_puntiprimavolta_5.features)) {
+        json_puntiprimavolta_5.features.forEach(f => {
+            const t = f.properties['Tematica'] || 'Altro';
+            if (!puntiPerTavolo[t]) puntiPerTavolo[t] = [];
+            puntiPerTavolo[t].push(f);
+        });
+    }
 
     map.createPane('pane_puntiprimavolta_5'); map.getPane('pane_puntiprimavolta_5').style.zIndex = 405;
     for (const [tavolo, features] of Object.entries(puntiPerTavolo)) {
@@ -954,12 +976,12 @@ document.addEventListener('DOMContentLoaded', () => {
             interactive: true, pane: 'pane_puntiprimavolta_5',
             onEachFeature: function(feature, layer) {
                 registerItem(feature, layer);
-                layer.on({ 
-                    mouseout: function(e) { 
+                layer.on({
+                    mouseout: function(e) {
                         if (selectedLayer !== layer) {
-                            resetFeatureStyle(e); 
+                            resetFeatureStyle(e);
                         }
-                    }, 
+                    },
                     mouseover: highlightFeature,
                     click: function(e) {
                         L.DomEvent.stopPropagation(e);
@@ -967,19 +989,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             },
-            pointToLayer: function (feature, latlng) { 
-                return L.circleMarker(latlng, { radius: 8.0, opacity: 1, color: 'rgba(35,35,35,1.0)', weight: 1, fill: true, fillOpacity: 1, fillColor: catColor }); 
+            pointToLayer: function (feature, latlng) {
+                return L.circleMarker(latlng, { radius: 8.0, opacity: 1, color: 'rgba(35,35,35,1.0)', weight: 1, fill: true, fillOpacity: 1, fillColor: catColor });
             }
         });
         allTavoloLayers.push(layerPuntiTavolo);
     }
 
     const poligoniPerTavolo = {};
-    json_poligoniprimavolta_6.features.forEach(f => {
-        const t = f.properties['Tematica'] || 'Altro';
-        if (!poligoniPerTavolo[t]) poligoniPerTavolo[t] = [];
-        poligoniPerTavolo[t].push(f);
-    });
+    if (typeof json_poligoniprimavolta_6 !== 'undefined' && Array.isArray(json_poligoniprimavolta_6.features)) {
+        json_poligoniprimavolta_6.features.forEach(f => {
+            const t = f.properties['Tematica'] || 'Altro';
+            if (!poligoniPerTavolo[t]) poligoniPerTavolo[t] = [];
+            poligoniPerTavolo[t].push(f);
+        });
+    }
 
     map.createPane('pane_poligoniprimavolta_6'); map.getPane('pane_poligoniprimavolta_6').style.zIndex = 406;
     for (const [tavolo, features] of Object.entries(poligoniPerTavolo)) {
@@ -989,12 +1013,12 @@ document.addEventListener('DOMContentLoaded', () => {
             style: function(feature) { return { opacity: 1, color: 'rgba(35,35,35,1.0)', weight: 1.0, fill: true, fillOpacity: 0.6, fillColor: catColor }; },
             onEachFeature: function(feature, layer) {
                 registerItem(feature, layer);
-                layer.on({ 
-                    mouseout: function(e) { 
+                layer.on({
+                    mouseout: function(e) {
                         if (selectedLayer !== layer) {
-                            resetFeatureStyle(e); 
+                            resetFeatureStyle(e);
                         }
-                    }, 
+                    },
                     mouseover: highlightFeature,
                     click: function(e) {
                         L.DomEvent.stopPropagation(e);
@@ -1013,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
     map.addLayer(drawnItems);
 
     var drawControl = new L.Control.Draw({
-        position: 'topright', // Si posiziona sotto i tuoi bottoni esistenti
+        position: 'topright',
         edit: {
             featureGroup: drawnItems
         },
@@ -1026,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', () => {
             circle: false,
             rectangle: false,
             circlemarker: false,
-            marker: true // Attiva il disegno di punti
+            marker: true
         }
     });
     map.addControl(drawControl);
@@ -1259,7 +1283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (checkMobile) {
             html += `
                 <div style="display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e1e1e1; padding-bottom: 5px; margin-bottom: 2px; flex-shrink: 0; width: 100%; box-sizing: border-box;">
-                    
+
                     <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;">
                         <span class="sub-section-title" style="margin:0; font-size:11px;">Base Map:</span>
                         <label style="display:inline-flex; align-items:center; gap:2px; cursor:pointer; font-size:11px;">
@@ -1276,7 +1300,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="sub-section-title" style="margin:0; flex-shrink:0; font-size:11px;">Altro:</span>
                         <div style="display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; flex-grow: 1; min-width: 0; padding-bottom: 2px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: none;">
             `;
-            
+
             contextLayers.forEach((ctx, idx) => {
                 const isChecked = map.hasLayer(ctx.layer);
                 html += `<label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer; font-size:11px; flex-shrink:0;"><input type="checkbox" class="custom-context-chk" data-index="${idx}" ${isChecked ? 'checked' : ''}> ${ctx.name}</label>`;
@@ -1387,7 +1411,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const cleanKey = tavolo.replace(/\s+/g, '');
                 const items = atlasCategories[tavolo];
                 const isActive = (tavolo === currentActiveTab);
-                
+
                 const itemsPerColumn = 5;
                 const columns = [];
                 for (let i = 0; i < items.length; i += itemsPerColumn) {
@@ -1437,7 +1461,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tabBtns.forEach(b => { b.classList.remove('active'); b.style.background = '#f1f2f6'; b.style.color = '#57606f'; b.style.borderColor = '#dcdde1'; });
                     tabContents.forEach(c => c.classList.remove('active'));
                     btn.classList.add('active');
-                    
+
                     currentActiveTab = btn.getAttribute('data-tavolo-name');
 
                     const catColor = btn.getAttribute('data-color');
@@ -1455,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const tavolo = targetBtn.getAttribute('data-tavolo');
                 const idx = parseInt(targetBtn.getAttribute('data-index'));
                 const targetItem = atlasCategories[tavolo] ? atlasCategories[tavolo][idx] : null;
-                
+
                 if (!targetItem || !targetItem.layer) return;
 
                 if (selectedLayer && selectedLayer !== targetItem.layer) {
@@ -1470,15 +1494,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (geom.type === 'Point') {
                     const latlng = [geom.coordinates[1], geom.coordinates[0]];
                     map.setView(latlng, 18, { animate: false });
-                    
+
                     if (checkMobile) {
-                        map.panBy([0, 150], { animate: false }); 
+                        map.panBy([0, 150], { animate: false });
                     } else {
                         map.panBy([-300, 0], { animate: false });
                     }
                 } else {
                     const bounds = layer.getBounds();
-                    
+
                     if (checkMobile) {
                         map.fitBounds(bounds, {
                             paddingTopLeft: [20, 20],
@@ -1504,7 +1528,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         bottomPanel.querySelectorAll('input[name="baseMapChoice"]').forEach(radio => {
             radio.onchange = (e) => {
-                if (e.target.value === 'osm') { map.addLayer(layer_OpenStreetMap_4); map.removeLayer(layer_GoogleSatellite_3); } 
+                if (e.target.value === 'osm') { map.addLayer(layer_OpenStreetMap_4); map.removeLayer(layer_GoogleSatellite_3); }
                 else { map.addLayer(layer_GoogleSatellite_3); map.removeLayer(layer_OpenStreetMap_4); }
             };
         });
@@ -1537,11 +1561,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map.on('locationfound', function(e) {
         var radius = e.accuracy / 2;
-        
+
         if (e.accuracy > 30000) {
             L.marker(e.latlng).addTo(map)
                 .bindPopup("Posizione approssimativa stimata da rete").openPopup();
-            
+
             map.setView(e.latlng, 16, { animate: false });
             if (window.innerWidth < 768) {
                 map.panBy([0, 150], { animate: false });
@@ -1550,22 +1574,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } else {
             L.circle(e.latlng, radius, {
-                color: '#1a73e8',      
-                fillColor: '#1a73e8',  
-                fillOpacity: 0.15,     
+                color: '#1a73e8',
+                fillColor: '#1a73e8',
+                fillOpacity: 0.15,
                 weight: 1,
-                interactive: false     
+                interactive: false
             }).addTo(map);
 
             L.circleMarker(e.latlng, {
-                radius: 8,             
-                color: '#ffffff',      
-                fillColor: '#1a73e8',  
+                radius: 8,
+                color: '#ffffff',
+                fillColor: '#1a73e8',
                 fillOpacity: 1,
                 weight: 3
             }).addTo(map)
               .bindPopup("Ti trovi qui (entro " + Math.round(radius) + " metri)");
-            
+
             map.setView(e.latlng, 18, { animate: false });
             if (window.innerWidth < 768) {
                 map.panBy([0, 150], { animate: false });
@@ -1575,21 +1599,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    map.on('locationerror', function(e) { 
-        alert("Impossibile determinare la posizione: " + e.message); 
+    map.on('locationerror', function(e) {
+        alert("Impossibile determinare la posizione: " + e.message);
     });
 
     // --- I TUOI TRE PULSANTI ESISTENTI IN ALTO A SINISTRA ---
     const btnControl = L.control({ position: 'topleft' });
     btnControl.onAdd = function(map) {
         const container = L.DomUtil.create('div', 'leaflet-bar');
-        container.style.marginTop = '0px'; 
-        container.style.marginRight = '0px'; 
-        container.style.display = 'flex'; 
-        container.style.flexDirection = 'row'; 
-        container.style.background = 'transparent'; 
+        container.style.marginTop = '0px';
+        container.style.marginRight = '0px';
+        container.style.display = 'flex';
+        container.style.flexDirection = 'row';
+        container.style.background = 'transparent';
         container.style.border = 'none';
-        
+
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.on(container, 'mousewheel', L.DomEvent.stopPropagation);
         L.DomEvent.on(container, 'touchstart', L.DomEvent.stopPropagation);
@@ -1597,25 +1621,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const createBtn = (html, title, onClick, className) => {
             const btn = L.DomUtil.create('a', className || '', container);
-            btn.innerHTML = html; 
-            btn.title = title; 
-            btn.href = '#'; 
-            btn.style.width = '36px'; 
-            btn.style.height = '36px'; 
-            btn.style.lineHeight = '36px'; 
-            btn.style.textAlign = 'center'; 
-            btn.style.display = 'flex'; 
-            btn.style.alignItems = 'center'; 
-            btn.style.justifyContent = 'center'; 
-            btn.style.fontSize = '18px'; 
-            btn.style.backgroundColor = 'white'; 
-            btn.style.color = '#333'; 
-            btn.style.borderBottom = '1px solid #ccc'; 
+            btn.innerHTML = html;
+            btn.title = title;
+            btn.href = '#';
+            btn.style.width = '36px';
+            btn.style.height = '36px';
+            btn.style.lineHeight = '36px';
+            btn.style.textAlign = 'center';
+            btn.style.display = 'flex';
+            btn.style.alignItems = 'center';
+            btn.style.justifyContent = 'center';
+            btn.style.fontSize = '18px';
+            btn.style.backgroundColor = 'white';
+            btn.style.color = '#333';
+            btn.style.borderBottom = '1px solid #ccc';
             btn.style.textDecoration = 'none';
-            btn.style.border = '1px solid #b0b0b0';        
-            btn.style.borderRadius = '4px';                
-            btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.15)'; 
-            
+            btn.style.border = '1px solid #b0b0b0';
+            btn.style.borderRadius = '4px';
+            btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.15)';
+
             L.DomEvent.on(btn, 'click', e => { L.DomEvent.stopPropagation(e); L.DomEvent.preventDefault(e); onClick(); });
             return btn;
         };
