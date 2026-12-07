@@ -180,11 +180,11 @@ customStyleTag.innerHTML = `
         #custom-draw-panel {
             top: 86px;
             right: 8px;
-            width: 200px;
+            width: 220px;
             font-size: 14px;
         }
         #custom-draw-panel:not(.open) {
-            width: 200px;
+            width: 220px;
         }
         .draw-tool-btn {
             font-size: 14px;
