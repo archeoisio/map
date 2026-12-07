@@ -33,6 +33,12 @@ customStyleTag.innerHTML = `
     }
 
     /* Stile per il logo sulla mappa */
+    .leaflet-top.leaflet-right {
+        z-index: 2060 !important;
+        display: block !important;
+        visibility: visible !important;
+    }
+
     .map-logo-container {
         background: transparent !important;
         border: none !important;
@@ -40,24 +46,36 @@ customStyleTag.innerHTML = `
         padding: 0 !important;
         margin-top: 5px !important;
         margin-right: 5px !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     #map-custom-logo {
-        width: 70px;
-        height: auto;
-        display: block;
+        width: 70px !important;
+        height: auto !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
         border: none;
+        object-fit: contain;
     }
+
     @media (max-width: 768px) {
         #map-custom-logo {
-            width: 50px;
-            height: 50px;
+            width: 48px !important;
+            height: 48px !important;
+            object-fit: contain !important;
         }
         .map-logo-container {
-            margin-top: 1px !important;
-            margin-right: 1px !important;
+            margin-top: 2px !important;
+            margin-right: 4px !important;
+        }
+        #custom-draw-panel {
+            top: 56px !important;
         }
     }
+
     * {
         touch-action: manipulation;
         box-sizing: border-box;
@@ -624,7 +642,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
     highlightFeature({ target: layer });
 
     const props = layer.feature.properties;
-    const standardKeys = ['Nome Elemento', 'Criticità', 'Proposta', 'Stato proposta', 'Tematica'];
+    const standardKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta', 'Tematica'];
 
     const extraFields = [];
     for (const [key, value] of Object.entries(props)) {
@@ -649,7 +667,7 @@ window.renderDetailSlide = function() {
     const { props, tavoloName } = window.currentDetailTableData;
 
     const allFields = [];
-    const mainKeys = ['Nome Elemento', 'Criticità', 'Proposta', 'Stato proposta'];
+    const mainKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta'];
 
     mainKeys.forEach(k => {
         const val = props[k];
@@ -866,7 +884,7 @@ window.apriFormIntegrazioneScheda = function() {
     function aggiornaAnteprimaCampo() {
         const campoScelto = selectCampo.value;
         const val = props[campoScelto];
-        const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore';
+        const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore attuale';
         anteprimaEl.innerHTML = `<b>Attuale (${escapeHtmlText(campoScelto)}):</b> ${escapeHtmlText(testoVal)}`;
         contenutoEl.placeholder = campoScelto.toLowerCase() === 'allegato'
             ? "Incolla URL o link da aggiungere..."
@@ -931,6 +949,12 @@ const initialBounds = [
 document.addEventListener('DOMContentLoaded', () => {
     const isMobileDevice = window.innerWidth < 768;
 
+    const mapEl = document.getElementById('map');
+    if (mapEl) {
+        mapEl.style.width = window.innerWidth + 'px';
+        mapEl.style.height = window.innerHeight + 'px';
+    }
+
     map = L.map('map', {
         zoomControl: false,
         maxZoom: 28,
@@ -947,11 +971,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (isMobileDevice) {
-        map.setView([40.645, 14.805], 11.75);
+        map.setView([40.645, 14.805], 11.75, { animate: false });
     } else {
-        map.fitBounds(initialBounds);
+        map.fitBounds(initialBounds, { animate: false });
         if (map.getZoom() < 13) {
-            map.setZoom(13);
+            map.setZoom(13, { animate: false });
         }
     }
 
@@ -1180,8 +1204,8 @@ document.addEventListener('DOMContentLoaded', () => {
     drawPanel.id = 'custom-draw-panel';
     drawPanel.innerHTML = `
         <div class="draw-panel-header" id="draw-panel-toggle">
-            <b style="color:#2c3e50;">✏️ Aggiungi alla Mappa </b>
-            <span id="draw-panel-arrow" style="font-size:12px; font-weight:bold; color:#3498db;">▼</span>
+            <b style="color:#2c3e50;">✏️ Segnala / Modifica</b>
+            <span id="draw-panel-arrow" style="font-size:11px; font-weight:bold; color:#3498db;">▼</span>
         </div>
         <div class="draw-panel-body">
             <button type="button" class="draw-tool-btn" id="btn-draw-polygon">⬟ Nuovo poligono</button>
@@ -1296,7 +1320,7 @@ document.addEventListener('DOMContentLoaded', () => {
         var formHtml = `
             <div id="popup-form" style="width: 240px; font-family: sans-serif;">
                 <h4 style="margin: 0 0 8px 0; color: #2c3e50;">Nuova Segnalazione</h4>
-                <label style="font-size:11px; font-weight:bold;">Nome Elemento:*</label><br><input type="text" id="f-nome" style="width:100%; margin-bottom:5px;" required><br>
+                <label style="font-size:11px; font-weight:bold;">Nome:*</label><br><input type="text" id="f-nome" style="width:100%; margin-bottom:5px;" required><br>
                 <label style="font-size:11px; font-weight:bold;">Criticità:*</label><br><textarea id="f-criticita" style="width:100%; height:50px; margin-bottom:5px;" required></textarea><br>
                 <label style="font-size:11px; font-weight:bold;">Proposta:</label><br><textarea id="f-proposta" style="width:100%; height:40px; margin-bottom:5px;"></textarea><br>
                 <label style="font-size:11px; font-weight:bold;">Stato proposta:</label><br><input type="text" id="f-statoprop" style="width:100%; margin-bottom:5px;"><br>
@@ -1342,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     };
 
                     if (!payload.nome || !payload.criticita || !payload.email) {
-                        alert("Compila i campi obbligatori (Nome Elemento, Criticità, Email).");
+                        alert("Compila i campi obbligatori (Nome, Criticità, Email).");
                         return;
                     }
 
@@ -1778,11 +1802,11 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPanelContent();
 
     function setVh() {
-        const mapEl = document.getElementById('map');
-        if (!mapEl || !map) return;
+        const currentMapEl = document.getElementById('map');
+        if (!currentMapEl || !map) return;
         const runResize = () => {
-            mapEl.style.width = window.innerWidth + 'px';
-            mapEl.style.height = window.innerHeight + 'px';
+            currentMapEl.style.width = window.innerWidth + 'px';
+            currentMapEl.style.height = window.innerHeight + 'px';
             map.invalidateSize({ animate: false });
         };
         runResize();
