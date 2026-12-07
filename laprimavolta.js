@@ -565,7 +565,7 @@ window.renderDetailSlide = function() {
 
     const elementoId = props.ID || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
 const integraBtnHtml = elementoId
-    ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#3498db; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
+    ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#ffffff; color:#000000; border:1px solid #e74c3c; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
     : '';
 
     detailPanel.innerHTML = `
