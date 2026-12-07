@@ -624,7 +624,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
     highlightFeature({ target: layer });
 
     const props = layer.feature.properties;
-    const standardKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta', 'Tematica'];
+    const standardKeys = ['Nome Elemento', 'Criticità', 'Proposta', 'Stato proposta', 'Tematica'];
 
     const extraFields = [];
     for (const [key, value] of Object.entries(props)) {
@@ -649,7 +649,7 @@ window.renderDetailSlide = function() {
     const { props, tavoloName } = window.currentDetailTableData;
 
     const allFields = [];
-    const mainKeys = ['Nome', 'Criticità', 'Proposta', 'Stato proposta'];
+    const mainKeys = ['Nome Elemento', 'Criticità', 'Proposta', 'Stato proposta'];
 
     mainKeys.forEach(k => {
         const val = props[k];
@@ -1180,8 +1180,8 @@ document.addEventListener('DOMContentLoaded', () => {
     drawPanel.id = 'custom-draw-panel';
     drawPanel.innerHTML = `
         <div class="draw-panel-header" id="draw-panel-toggle">
-            <b style="color:#2c3e50;">✏️ Segnala / Modifica</b>
-            <span id="draw-panel-arrow" style="font-size:11px; font-weight:bold; color:#3498db;">▼</span>
+            <b style="color:#2c3e50;">✏️ Aggiungi alla Mappa </b>
+            <span id="draw-panel-arrow" style="font-size:12px; font-weight:bold; color:#3498db;">▼</span>
         </div>
         <div class="draw-panel-body">
             <button type="button" class="draw-tool-btn" id="btn-draw-polygon">⬟ Nuovo poligono</button>
@@ -1296,7 +1296,7 @@ document.addEventListener('DOMContentLoaded', () => {
         var formHtml = `
             <div id="popup-form" style="width: 240px; font-family: sans-serif;">
                 <h4 style="margin: 0 0 8px 0; color: #2c3e50;">Nuova Segnalazione</h4>
-                <label style="font-size:11px; font-weight:bold;">Nome:*</label><br><input type="text" id="f-nome" style="width:100%; margin-bottom:5px;" required><br>
+                <label style="font-size:11px; font-weight:bold;">Nome Elemento:*</label><br><input type="text" id="f-nome" style="width:100%; margin-bottom:5px;" required><br>
                 <label style="font-size:11px; font-weight:bold;">Criticità:*</label><br><textarea id="f-criticita" style="width:100%; height:50px; margin-bottom:5px;" required></textarea><br>
                 <label style="font-size:11px; font-weight:bold;">Proposta:</label><br><textarea id="f-proposta" style="width:100%; height:40px; margin-bottom:5px;"></textarea><br>
                 <label style="font-size:11px; font-weight:bold;">Stato proposta:</label><br><input type="text" id="f-statoprop" style="width:100%; margin-bottom:5px;"><br>
@@ -1342,7 +1342,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     };
 
                     if (!payload.nome || !payload.criticita || !payload.email) {
-                        alert("Compila i campi obbligatori (Nome, Criticità, Email).");
+                        alert("Compila i campi obbligatori (Nome Elemento, Criticità, Email).");
                         return;
                     }
 
