@@ -2623,7 +2623,7 @@ var json_poligoniprimavolta_6 = {
         "Tematica": "Spazi pubblici",
         "Quartiere": "",
         "Allegato": "",
-        "id": "segnalazione_181026_010"
+        "ID": "segnalazione_181026_010"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2670,7 +2670,7 @@ var json_poligoniprimavolta_6 = {
         "Tematica": "Cultura",
         "Quartiere": "",
         "Allegato": "",
-        "id": "segnalazione_181026_031"
+        "ID": "segnalazione_181026_031"
       },
       "geometry": {
         "type": "MultiPolygon",
