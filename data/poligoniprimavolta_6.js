@@ -2488,7 +2488,7 @@ var json_poligoniprimavolta_6 = {
         "Data immissione": "2026-10-18T00:00:00.000Z",
         "Nome": "Foce Irno",
         "Criticità": "Terreno uso pubblico venduto per costruire albergo privato",
-        "Proposta": "",
+        "Proposta": "Parco urbano",
         "Stato proposta": "Interrogazione coalizione Lanocita",
         "Tematica": "Spazi pubblici",
         "Quartiere": "",
