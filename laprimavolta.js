@@ -121,8 +121,8 @@ customStyleTag.innerHTML = `
     }
 
     #custom-draw-panel:not(.open) {
-        width: 155px;
-        padding: 4px 10px;
+        width: 185px;
+        padding: 6px 10px;
     }
 
     #custom-draw-panel:not(.open) .draw-panel-body {
@@ -404,7 +404,7 @@ customStyleTag.innerHTML = `
     .int-attuale-col {
         flex: 1 1 auto;
         min-width: 0;
-        font-size: 11px;
+        font-size: 13px;
         color: #555;
         background: #fff;
         padding: 4px 6px;
@@ -858,7 +858,7 @@ window.apriFormIntegrazioneScheda = function() {
 
         <div class="int-campo-row">
             <div class="int-campo-col">
-                <label for="int-campo" style="display:block; font-size:10px; font-weight:bold; color:#444; margin-bottom:2px;">Campo da integrare:</label>
+                <label for="int-campo" style="display:block; font-size:12px; font-weight:bold; color:#444; margin-bottom:2px;">Campo da integrare:</label>
                 <select id="int-campo">
                     ${optionsHtml}
                 </select>
@@ -1204,14 +1204,14 @@ document.addEventListener('DOMContentLoaded', () => {
     drawPanel.id = 'custom-draw-panel';
     drawPanel.innerHTML = `
         <div class="draw-panel-header" id="draw-panel-toggle">
-            <b style="color:#2c3e50;">✏️ Segnala / Modifica</b>
+            <b style="color:#2c3e50;">✏️ Aggiungi alla mappa</b>
             <span id="draw-panel-arrow" style="font-size:11px; font-weight:bold; color:#3498db;">▼</span>
         </div>
         <div class="draw-panel-body">
-            <button type="button" class="draw-tool-btn" id="btn-draw-polygon">⬟ Nuovo poligono</button>
+            <button type="button" class="draw-tool-btn" id="btn-draw-polygon">⬟ Nuova area/edificio</button>
             <button type="button" class="draw-tool-btn" id="btn-draw-marker">📍 Nuovo punto</button>
-            <button type="button" class="draw-tool-btn" id="btn-edit-drawn">🛠️ Modifica geometrie</button>
-            <button type="button" class="draw-tool-btn" id="btn-delete-drawn">🗑️ Elimina geometrie</button>
+            <button type="button" class="draw-tool-btn" id="btn-edit-drawn">🛠️ Modifica area</button>
+            <button type="button" class="draw-tool-btn" id="btn-delete-drawn">🗑️ Elimina disegno</button>
         </div>
     `;
     document.body.appendChild(drawPanel);
