@@ -82,11 +82,97 @@ customStyleTag.innerHTML = `
         box-shadow: none !important;
         margin: 0 !important;
     }
-    /* Posiziona i pulsanti di Leaflet.Draw in alto a destra, distanziati dal bordo */
-    .leaflet-right .leaflet-draw.leaflet-control {
-        margin-top: 60px !important;
-        margin-right: 10px !important;
+
+    /* ==================== PANNELLO A SCOMPARSA DISEGNO / MODIFICA (DESTRA, SOTTO LOGO) ==================== */
+    #custom-draw-panel {
+        position: fixed;
+        top: 62px;
+        right: 6px;
+        width: 185px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        z-index: 2050;
+        padding: 6px 10px;
+        font-family: sans-serif;
+        font-size: 12px;
+        color: #333;
+        transition: width 0.25s ease, padding 0.25s ease;
     }
+
+    #custom-draw-panel:not(.open) {
+        width: 155px;
+        padding: 4px 10px;
+    }
+
+    #custom-draw-panel:not(.open) .draw-panel-body {
+        display: none !important;
+    }
+
+    .draw-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        gap: 6px;
+    }
+
+    #custom-draw-panel.open .draw-panel-header {
+        padding-bottom: 5px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid #e1e1e1;
+    }
+
+    .draw-panel-body {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .draw-tool-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 6px 8px;
+        background: #f8f9fa;
+        color: #2c3e50;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    .draw-tool-btn:hover {
+        background: #eef2f7;
+    }
+
+    .draw-tool-btn.active-tool {
+        background: #2c3e50;
+        color: #ffffff;
+        border-color: #2c3e50;
+    }
+
+    @media (min-width: 768px) {
+        #custom-draw-panel {
+            top: 86px;
+            right: 8px;
+            width: 200px;
+            font-size: 13px;
+        }
+        #custom-draw-panel:not(.open) {
+            width: 175px;
+        }
+        .draw-tool-btn {
+            font-size: 13px;
+        }
+    }
+
     /* ==================== STILE MOBILE ==================== */
     #custom-bottom-panel {
         position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -261,19 +347,62 @@ customStyleTag.innerHTML = `
     }
 
     #feature-detail-panel.in-integrazione {
-        overflow-y: auto !important;
+        overflow-y: hidden !important;
     }
 
     #integrazione-form-box {
         flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    .int-campo-row {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+
+    .int-campo-col {
+        width: 50%;
+        flex: 0 0 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .int-campo-col #int-campo {
+        width: 100%;
+        padding: 4px 5px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        font-size: 12px;
+        background: #fff;
+        box-sizing: border-box;
+    }
+
+    .int-attuale-col {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 11px;
+        color: #555;
+        background: #fff;
+        padding: 4px 6px;
+        border-radius: 4px;
+        border: 1px dashed #dcdde1;
+        max-height: 44px;
         overflow-y: auto;
+        box-sizing: border-box;
+        line-height: 1.25;
     }
 
     .int-email-row {
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 4px;
+        margin-bottom: 0px;
     }
 
     .int-email-row #int-email {
@@ -693,8 +822,8 @@ window.apriFormIntegrazioneScheda = function() {
     const box = document.createElement('div');
     box.id = formBoxId;
     box.style.cssText = `
-        margin-top: 4px;
-        padding: 8px;
+        margin-top: 2px;
+        padding: 6px 8px;
         background: #f4f6f9;
         border: 1px solid #cbd5e1;
         border-radius: 6px;
@@ -704,23 +833,26 @@ window.apriFormIntegrazioneScheda = function() {
     `;
 
     box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <b style="color:#2c3e50;">✏️ Integra elemento — ${escapeHtmlText(nomeElemento)}</b>
-            <button type="button" id="int-annulla" title="Chiudi integrazione" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:22px; line-height:1; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; padding:0;">✕</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="color:#2c3e50; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:6px;">✏️ Integra — ${escapeHtmlText(nomeElemento)}</b>
+            <button type="button" id="int-annulla" title="Chiudi integrazione" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:18px; line-height:1; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; padding:0; flex-shrink:0;">✕</button>
         </div>
 
-        <label for="int-campo" style="display:block; font-size:11px; font-weight:bold; color:#444; margin-bottom:3px;">Campo da integrare:</label>
-        <select id="int-campo" style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; background:#fff; box-sizing:border-box;">
-            ${optionsHtml}
-        </select>
+        <div class="int-campo-row">
+            <div class="int-campo-col">
+                <label for="int-campo" style="display:block; font-size:10px; font-weight:bold; color:#444; margin-bottom:2px;">Campo da integrare:</label>
+                <select id="int-campo">
+                    ${optionsHtml}
+                </select>
+            </div>
+            <div id="int-valore-attuale" class="int-attuale-col"></div>
+        </div>
 
-        <div id="int-valore-attuale" style="font-size:11px; color:#555; margin-bottom:6px; background:#fff; padding:4px 6px; border-radius:4px; border:1px dashed #dcdde1; max-height:42px; overflow-y:auto; box-sizing:border-box;"></div>
-
-        <textarea id="int-contenuto" placeholder="Scrivi qui l'integrazione o il link da aggiungere..." style="width:100%; height:48px; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; resize:vertical; box-sizing:border-box;"></textarea>
+        <textarea id="int-contenuto" placeholder="Scrivi qui l'integrazione o il link da aggiungere..." style="width:100%; height:44px; padding:4px 6px; border:1px solid #bbb; border-radius:4px; margin-bottom:5px; font-size:12px; resize:none; box-sizing:border-box;"></textarea>
 
         <div class="int-email-row">
             <input type="email" id="int-email" placeholder="La tua email*" required style="padding:5px; border:1px solid #bbb; border-radius:4px; font-size:12px;">
-            <button type="button" id="int-invia" style="background:#2ecc71; color:#fff; border:none; padding:6px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px;">Invia la tua segnalazione</button>
+            <button type="button" id="int-invia" style="background:#2ecc71; color:#fff; border:none; padding:5px 8px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px;">Invia segnalazione</button>
         </div>
     `;
 
@@ -734,7 +866,7 @@ window.apriFormIntegrazioneScheda = function() {
     function aggiornaAnteprimaCampo() {
         const campoScelto = selectCampo.value;
         const val = props[campoScelto];
-        const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore attuale';
+        const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore';
         anteprimaEl.innerHTML = `<b>Attuale (${escapeHtmlText(campoScelto)}):</b> ${escapeHtmlText(testoVal)}`;
         contenutoEl.placeholder = campoScelto.toLowerCase() === 'allegato'
             ? "Incolla URL o link da aggiungere..."
@@ -1040,30 +1172,123 @@ document.addEventListener('DOMContentLoaded', () => {
 
     checkZoomVisibility();
 
-    // ==================== AGGIUNTA LEAFLET.DRAW (DISEGNO E INVIO SEGNALAZIONI) ====================
+    // ==================== PANNELLO A SCOMPARSA LEAFLET.DRAW (NUOVO POLIGONO / NUOVO PUNTO) ====================
     var drawnItems = new L.FeatureGroup();
     map.addLayer(drawnItems);
 
-    var drawControl = new L.Control.Draw({
-        position: 'topright',
-        edit: {
-            featureGroup: drawnItems
-        },
-        draw: {
-            polygon: {
+    const drawPanel = document.createElement('div');
+    drawPanel.id = 'custom-draw-panel';
+    drawPanel.innerHTML = `
+        <div class="draw-panel-header" id="draw-panel-toggle">
+            <b style="color:#2c3e50;">✏️ Segnala / Modifica</b>
+            <span id="draw-panel-arrow" style="font-size:11px; font-weight:bold; color:#3498db;">▼</span>
+        </div>
+        <div class="draw-panel-body">
+            <button type="button" class="draw-tool-btn" id="btn-draw-polygon">⬟ Nuovo poligono</button>
+            <button type="button" class="draw-tool-btn" id="btn-draw-marker">📍 Nuovo punto</button>
+            <button type="button" class="draw-tool-btn" id="btn-edit-drawn">🛠️ Modifica geometrie</button>
+            <button type="button" class="draw-tool-btn" id="btn-delete-drawn">🗑️ Elimina geometrie</button>
+        </div>
+    `;
+    document.body.appendChild(drawPanel);
+
+    L.DomEvent.disableClickPropagation(drawPanel);
+    L.DomEvent.disableScrollPropagation(drawPanel);
+    L.DomEvent.on(drawPanel, 'mousewheel touchstart pointerdown', (e) => {
+        L.DomEvent.stopPropagation(e);
+    });
+
+    let activeDrawHandler = null;
+    let activeEditHandler = null;
+    let activeDeleteHandler = null;
+
+    function resetDrawToolButtons() {
+        drawPanel.querySelectorAll('.draw-tool-btn').forEach(b => b.classList.remove('active-tool'));
+    }
+
+    function stopActiveDrawModes() {
+        if (activeDrawHandler) {
+            activeDrawHandler.disable();
+            activeDrawHandler = null;
+        }
+        if (activeEditHandler) {
+            activeEditHandler.disable();
+            activeEditHandler = null;
+        }
+        if (activeDeleteHandler) {
+            activeDeleteHandler.disable();
+            activeDeleteHandler = null;
+        }
+        resetDrawToolButtons();
+    }
+
+    document.getElementById('draw-panel-toggle').addEventListener('click', () => {
+        const isOpen = drawPanel.classList.toggle('open');
+        const arrow = document.getElementById('draw-panel-arrow');
+        if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
+        if (!isOpen) stopActiveDrawModes();
+    });
+
+    document.getElementById('btn-draw-polygon').addEventListener('click', () => {
+        const wasActive = activeDrawHandler instanceof L.Draw.Polygon;
+        stopActiveDrawModes();
+        if (!wasActive) {
+            activeDrawHandler = new L.Draw.Polygon(map, {
                 allowIntersection: false,
                 showArea: true
-            },
-            polyline: false,
-            circle: false,
-            rectangle: false,
-            circlemarker: false,
-            marker: true
+            });
+            activeDrawHandler.enable();
+            document.getElementById('btn-draw-polygon').classList.add('active-tool');
         }
     });
-    map.addControl(drawControl);
+
+    document.getElementById('btn-draw-marker').addEventListener('click', () => {
+        const wasActive = activeDrawHandler instanceof L.Draw.Marker;
+        stopActiveDrawModes();
+        if (!wasActive) {
+            activeDrawHandler = new L.Draw.Marker(map);
+            activeDrawHandler.enable();
+            document.getElementById('btn-draw-marker').classList.add('active-tool');
+        }
+    });
+
+    document.getElementById('btn-edit-drawn').addEventListener('click', () => {
+        const wasActive = !!activeEditHandler;
+        stopActiveDrawModes();
+        if (!wasActive && drawnItems.getLayers().length > 0 && L.EditToolbar && L.EditToolbar.Edit) {
+            activeEditHandler = new L.EditToolbar.Edit(map, {
+                featureGroup: drawnItems
+            });
+            activeEditHandler.enable();
+            document.getElementById('btn-edit-drawn').classList.add('active-tool');
+        } else if (!wasActive && drawnItems.getLayers().length === 0) {
+            alert("Disegna prima un punto o un poligono da modificare.");
+        }
+    });
+
+    document.getElementById('btn-delete-drawn').addEventListener('click', () => {
+        const wasActive = !!activeDeleteHandler;
+        stopActiveDrawModes();
+        if (!wasActive && drawnItems.getLayers().length > 0 && L.EditToolbar && L.EditToolbar.Delete) {
+            activeDeleteHandler = new L.EditToolbar.Delete(map, {
+                featureGroup: drawnItems
+            });
+            activeDeleteHandler.enable();
+            document.getElementById('btn-delete-drawn').classList.add('active-tool');
+        } else if (!wasActive && drawnItems.getLayers().length === 0) {
+            alert("Non ci sono geometrie disegnate da eliminare.");
+        }
+    });
+
+    map.on('draw:drawstop draw:editstop draw:deletestop', () => {
+        activeDrawHandler = null;
+        activeEditHandler = null;
+        activeDeleteHandler = null;
+        resetDrawToolButtons();
+    });
 
     map.on(L.Draw.Event.CREATED, function (e) {
+        stopActiveDrawModes();
         var layer = e.layer;
         drawnItems.addLayer(layer);
         var geojson = layer.toGeoJSON();
