@@ -244,7 +244,7 @@ customStyleTag.innerHTML = `
         #feature-detail-panel {
             position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
             width: 100%; max-width: 1000px; height: 225px !important;
-            background: rgba(255, 255, 259, 0.99); backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.99); backdrop-filter: blur(10px);
             box-shadow: 0 -5px 25px rgba(0,0,0,0.4); z-index: 2100;
             padding: 10px 14px; box-sizing: border-box; font-family: sans-serif;
             font-size: 12px; color: #333; display: none; flex-direction: column;
@@ -253,6 +253,37 @@ customStyleTag.innerHTML = `
             overflow-y: auto;
             overscroll-behavior: none;
         }
+    }
+
+    #feature-detail-panel.in-integrazione #detail-nav-controls {
+        display: none !important;
+    }
+
+    #feature-detail-panel.in-integrazione {
+        height: auto !important;
+        min-height: 340px !important;
+        max-height: 82vh !important;
+        overflow-y: auto !important;
+    }
+
+    .int-email-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+
+    .int-email-row #int-email {
+        width: 50% !important;
+        flex: 0 0 50% !important;
+        margin-bottom: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .int-email-row #int-invia {
+        flex: 1 1 auto !important;
+        white-space: nowrap;
+        box-sizing: border-box;
     }
 
     #custom-bottom-panel:not(.open) .desktop-main-container { display: none !important; }
@@ -473,6 +504,8 @@ window.renderDetailSlide = function() {
     const detailPanel = document.getElementById('feature-detail-panel');
     if (!detailPanel) return;
 
+    detailPanel.classList.remove('in-integrazione');
+
     const { props, tavoloName } = window.currentDetailTableData;
 
     const allFields = [];
@@ -552,7 +585,7 @@ window.renderDetailSlide = function() {
     let leftAction = (slide > 1) ? `onclick="window.changeDetailSlide(${slide - 1})"` : "";
     let rightAction = (slide < totalPages) ? `onclick="window.changeDetailSlide(${slide + 1})"` : "";
 
-   let navControls = '';
+    let navControls = '';
     if (totalPages > 1) {
         navControls = `
             <div id="detail-nav-controls" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:auto; padding-top:2px;">
@@ -564,18 +597,18 @@ window.renderDetailSlide = function() {
     }
 
     const elementoId = props.ID || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
-const integraBtnHtml = elementoId
-    ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#ffffff; color:#000000; border:1px solid #e74c3c; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
-    : '';
+    const integraBtnHtml = elementoId
+        ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#ffffff; color:#000000; border:1px solid #e74c3c; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
+        : '';
 
     detailPanel.innerHTML = `
         <div class="feature-detail-header">
-    <b style="font-size:14px; color:#2c3e50;">📋 Dettaglio Elemento</b>
-    <div style="display:flex; align-items:center; gap:6px;">
-        ${integraBtnHtml}
-        <button class="close-feature-btn" onclick="closeFeaturePanel()">✕</button>
-    </div>
-</div>
+            <b style="font-size:14px; color:#2c3e50;">📋 Dettaglio Elemento</b>
+            <div style="display:flex; align-items:center; gap:6px;">
+                ${integraBtnHtml}
+                <button class="close-feature-btn" onclick="closeFeaturePanel()">✕</button>
+            </div>
+        </div>
         <div style="flex-grow:1; overflow:hidden;">
             ${contentHtml}
         </div>
@@ -588,6 +621,7 @@ window.changeDetailSlide = function(targetSlide) {
     window.currentDetailSlide = targetSlide;
     renderDetailSlide();
 };
+
 // ==================== INTEGRAZIONE SINGOLA SCHEDA CON SCELTA CAMPO ====================
 const CAMPI_MODIFICABILI = ['Criticità', 'Proposta', 'Stato proposta', 'Allegato'];
 
@@ -642,6 +676,7 @@ window.apriFormIntegrazioneScheda = function() {
         border-radius: 6px;
         font-family: sans-serif;
         font-size: 12px;
+        box-sizing: border-box;
     `;
 
     box.innerHTML = `
@@ -651,18 +686,17 @@ window.apriFormIntegrazioneScheda = function() {
         </div>
 
         <label for="int-campo" style="display:block; font-size:11px; font-weight:bold; color:#444; margin-bottom:3px;">Campo da integrare:</label>
-        <select id="int-campo" style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; background:#fff;">
+        <select id="int-campo" style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; background:#fff; box-sizing:border-box;">
             ${optionsHtml}
         </select>
 
-        <div id="int-valore-attuale" style="font-size:11px; color:#555; margin-bottom:6px; background:#fff; padding:4px 6px; border-radius:4px; border:1px dashed #dcdde1; max-height:48px; overflow-y:auto;"></div>
+        <div id="int-valore-attuale" style="font-size:11px; color:#555; margin-bottom:6px; background:#fff; padding:4px 6px; border-radius:4px; border:1px dashed #dcdde1; max-height:42px; overflow-y:auto; box-sizing:border-box;"></div>
 
-        <textarea id="int-contenuto" placeholder="Scrivi qui l'integrazione o il link da aggiungere..." style="width:100%; height:56px; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; resize:vertical;"></textarea>
+        <textarea id="int-contenuto" placeholder="Scrivi qui l'integrazione o il link da aggiungere..." style="width:100%; height:48px; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; resize:vertical; box-sizing:border-box;"></textarea>
 
-        <input type="email" id="int-email" placeholder="La tua email*" required style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:8px; font-size:12px;">
-
-        <div style="display:flex; gap:6px; justify-content:flex-end;">
-            <button type="button" id="int-invia" style="background:#2ecc71; color:#fff; border:none; padding:6px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px;">Invia integrazione</button>
+        <div class="int-email-row">
+            <input type="email" id="int-email" placeholder="La tua email*" required style="padding:5px; border:1px solid #bbb; border-radius:4px; font-size:12px;">
+            <button type="button" id="int-invia" style="background:#2ecc71; color:#fff; border:none; padding:6px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px;">Invia la tua segnalazione</button>
         </div>
     `;
 
@@ -699,6 +733,7 @@ window.apriFormIntegrazioneScheda = function() {
         }
 
         const btnInvia = document.getElementById('int-invia');
+        const testoOriginaleBtn = btnInvia.innerText;
         btnInvia.disabled = true;
         btnInvia.innerText = "Invio in corso...";
 
@@ -727,7 +762,7 @@ window.apriFormIntegrazioneScheda = function() {
             console.error("Errore invio integrazione:", err);
             alert("Errore durante l'invio dell'integrazione.");
             btnInvia.disabled = false;
-            btnInvia.innerText = "Invia integrazione";
+            btnInvia.innerText = testoOriginaleBtn;
         });
     };
 };
@@ -755,7 +790,7 @@ document.addEventListener('DOMContentLoaded', () => {
         attributionControl: false
     });
 
-   if (isMobileDevice) {
+    if (isMobileDevice) {
         map.setView([40.645, 14.805], 11.75);
     } else {
         map.fitBounds(initialBounds);
@@ -768,7 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map.on('zoomend', checkZoomVisibility);
 
-      const LogoControl = L.Control.extend({
+    const LogoControl = L.Control.extend({
         options: {
             position: 'topright'
         },
@@ -1029,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <option value="Altro">Altro</option>
                 </select><br>
                 <label style="font-size:11px; font-weight:bold;">Tua Email:*</label><br><input type="email" id="f-email" style="width:100%; margin-bottom:10px;" required><br>
-              <label style="font-size:11px; font-weight:bold;">Allegato (Link):</label><br><input type="text" id="f-allegato" placeholder="URL o link opzionale" style="width:100%; margin-bottom:10px;"><br>
+                <label style="font-size:11px; font-weight:bold;">Allegato (Link):</label><br><input type="text" id="f-allegato" placeholder="URL o link opzionale" style="width:100%; margin-bottom:10px;"><br>
                 <button id="btn-invia-segnalazione" style="background:#28a745; color:white; border:none; padding:8px 12px; cursor:pointer; width:100%; font-weight:bold; border-radius:4px;">Invia Segnalazione</button>
             </div>
         `;
@@ -1081,7 +1116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // =========================================================================================
 
-   let searchMarker = null;
+    let searchMarker = null;
 
     map.on('click', () => {
         if (selectedLayer) {
@@ -1090,7 +1125,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         map.closePopup();
         const detailPanel = document.getElementById('feature-detail-panel');
-        if (detailPanel) detailPanel.style.display = 'none';
+        if (detailPanel) {
+            detailPanel.classList.remove('in-integrazione');
+            detailPanel.style.display = 'none';
+        }
 
         if (searchMarker) {
             map.removeLayer(searchMarker);
@@ -1127,7 +1165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-   function executeSearch() {
+    function executeSearch() {
         const query = document.getElementById('search-input').value.trim();
         if (!query) return;
 
@@ -1171,6 +1209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.closeFeaturePanel = function() {
+        featureDetailPanel.classList.remove('in-integrazione');
         featureDetailPanel.style.display = 'none';
         if (selectedLayer) {
             resetFeatureStyle({ target: selectedLayer });
@@ -1178,7 +1217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-   window.renderPanelContent = function() {
+    window.renderPanelContent = function() {
         const isOpen = bottomPanel.classList.contains('open');
         const checkMobile = window.innerWidth < 768;
 
@@ -1590,7 +1629,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (bottomPanel) bottomPanel.classList.remove('open');
 
             const detailPanel = document.getElementById('feature-detail-panel');
-            if (detailPanel) detailPanel.style.display = 'none';
+            if (detailPanel) {
+                detailPanel.classList.remove('in-integrazione');
+                detailPanel.style.display = 'none';
+            }
 
             if (selectedLayer) {
                 resetFeatureStyle({ target: selectedLayer });
@@ -1634,3 +1676,6 @@ document.addEventListener('DOMContentLoaded', () => {
         L.DomEvent.stopPropagation(e);
     });
 });
+```[cite: 1]
+
+<FollowUp label="Vuoi testare questo script su GitHub e vedere se va ritoccata qualche misura?" query="Proviamo questo script su GitHub e vediamo se l'altezza di #feature-detail-panel o la larghezza della riga email/pulsante vanno aggiustate."/>
