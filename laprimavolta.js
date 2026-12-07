@@ -1676,6 +1676,3 @@ document.addEventListener('DOMContentLoaded', () => {
         L.DomEvent.stopPropagation(e);
     });
 });
-```[cite: 1]
-
-<FollowUp label="Vuoi testare questo script su GitHub e vedere se va ritoccata qualche misura?" query="Proviamo questo script su GitHub e vediamo se l'altezza di #feature-detail-panel o la larghezza della riga email/pulsante vanno aggiustate."/>
