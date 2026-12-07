@@ -2668,6 +2668,53 @@ var json_poligoniprimavolta_6 = {
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Data immissione": "2026-10-18T00:00:00.000Z",
+        "Nome": "Castel Vernieri",
+        "Criticità": "Abbandonato",
+        "Proposta": "",
+        "Stato proposta": "",
+        "Tematica": "Cultura",
+        "Quartiere": "",
+        "Allegato": "",
+        "ID": "segnalazione_181026_037"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                14.853101728919647,
+                40.65921406597903
+              ],
+              [
+                14.853133712361235,
+                40.65924898524198
+              ],
+              [
+                14.853436304872833,
+                40.65910636753064
+              ],
+              [
+                14.85318956689547,
+                40.65884097687711
+              ],
+              [
+                14.852836526356874,
+                40.659014920388664
+              ],
+              [
+                14.853101728919647,
+                40.65921406597903
+              ]
+            ]
+          ]
+        ]
+      }
     }
   ]
 };
