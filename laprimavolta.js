@@ -563,11 +563,19 @@ window.renderDetailSlide = function() {
         `;
     }
 
+    const elementoId = props.id || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
+const integraBtnHtml = elementoId
+    ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#3498db; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
+    : '';
+
     detailPanel.innerHTML = `
         <div class="feature-detail-header">
-            <b style="font-size:14px; color:#2c3e50;">📋 Dettaglio Elemento</b>
-            <button class="close-feature-btn" onclick="closeFeaturePanel()">✕</button>
-        </div>
+    <b style="font-size:14px; color:#2c3e50;">📋 Dettaglio Elemento</b>
+    <div style="display:flex; align-items:center; gap:6px;">
+        ${integraBtnHtml}
+        <button class="close-feature-btn" onclick="closeFeaturePanel()">✕</button>
+    </div>
+</div>
         <div style="flex-grow:1; overflow:hidden;">
             ${contentHtml}
         </div>
@@ -579,6 +587,137 @@ window.renderDetailSlide = function() {
 window.changeDetailSlide = function(targetSlide) {
     window.currentDetailSlide = targetSlide;
     renderDetailSlide();
+};
+// ==================== INTEGRAZIONE SINGOLA SCHEDA CON SCELTA CAMPO ====================
+const CAMPI_MODIFICABILI = ['Criticità', 'Proposta', 'Stato proposta', 'Allegato'];
+
+function escapeHtmlAttr(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+window.apriFormIntegrazioneScheda = function() {
+    const detailPanel = document.getElementById('feature-detail-panel');
+    if (!detailPanel || !window.currentDetailTableData) return;
+
+    const { props, tavoloName } = window.currentDetailTableData;
+    const elementoId = props.id || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
+    const nomeElemento = props.Nome || 'Elemento';
+    const tematicaElemento = props.Tematica || tavoloName || '';
+
+    const formBoxId = 'integrazione-form-box';
+    const existingBox = document.getElementById(formBoxId);
+    if (existingBox) {
+        existingBox.remove();
+        return;
+    }
+
+    const optionsHtml = CAMPI_MODIFICABILI
+        .map(campo => `<option value="${escapeHtmlAttr(campo)}">${escapeHtmlAttr(campo)}</option>`)
+        .join('');
+
+    const box = document.createElement('div');
+    box.id = formBoxId;
+    box.style.cssText = `
+        margin-top: 8px;
+        padding: 8px;
+        background: #f4f6f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-family: sans-serif;
+        font-size: 12px;
+    `;
+
+    box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="color:#2c3e50;">✏️ Integra elemento — ${escapeHtmlAttr(nomeElemento)}</b>
+            <button type="button" id="int-annulla" style="background:none; border:none; color:#e74c3c; font-weight:bold; cursor:pointer; font-size:13px;">✕</button>
+        </div>
+
+        <label for="int-campo" style="display:block; font-size:11px; font-weight:bold; color:#444; margin-bottom:3px;">Campo da integrare:</label>
+        <select id="int-campo" style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; background:#fff;">
+            ${optionsHtml}
+        </select>
+
+        <div id="int-valore-attuale" style="font-size:11px; color:#555; margin-bottom:6px; background:#fff; padding:4px 6px; border-radius:4px; border:1px dashed #dcdde1; max-height:48px; overflow-y:auto;"></div>
+
+        <textarea id="int-contenuto" placeholder="Scrivi qui l'integrazione o il link da aggiungere..." style="width:100%; height:56px; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:6px; font-size:12px; resize:vertical;"></textarea>
+
+        <input type="email" id="int-email" placeholder="La tua email*" required style="width:100%; padding:5px; border:1px solid #bbb; border-radius:4px; margin-bottom:8px; font-size:12px;">
+
+        <div style="display:flex; gap:6px; justify-content:flex-end;">
+            <button type="button" id="int-invia" style="background:#2ecc71; color:#fff; border:none; padding:6px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px;">Invia integrazione</button>
+        </div>
+    `;
+
+    detailPanel.appendChild(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const selectCampo = document.getElementById('int-campo');
+    const anteprimaEl = document.getElementById('int-valore-attuale');
+    const contenutoEl = document.getElementById('int-contenuto');
+
+    function aggiornaAnteprimaCampo() {
+        const campoScelto = selectCampo.value;
+        const val = props[campoScelto];
+        const testoVal = (val !== undefined && val !== null && val !== '') ? val : 'Nessun valore attuale';
+        anteprimaEl.innerHTML = `<b>Attuale (${escapeHtmlAttr(campoScelto)}):</b> ${escapeHtmlAttr(testoVal)}`;
+        contenutoEl.placeholder = campoScelto.toLowerCase() === 'allegato'
+            ? "Incolla URL o link da aggiungere..."
+            : `Scrivi qui l'integrazione per '${campoScelto}'...`;
+    }
+
+    aggiornaAnteprimaCampo();
+    selectCampo.onchange = aggiornaAnteprimaCampo;
+
+    document.getElementById('int-annulla').onclick = () => box.remove();
+
+    document.getElementById('int-invia').onclick = () => {
+        const campoScelto = selectCampo.value;
+        const contenuto = contenutoEl.value.trim();
+        const email = document.getElementById('int-email').value.trim();
+
+        if (!contenuto || !email) {
+            alert("Compila sia il contenuto dell'integrazione che la tua email.");
+            return;
+        }
+
+        const btnInvia = document.getElementById('int-invia');
+        btnInvia.disabled = true;
+        btnInvia.innerText = "Invio in corso...";
+
+        const payload = {
+            azione: "integrazione",
+            id: elementoId,
+            id_riferimento: elementoId,
+            nome: nomeElemento,
+            tematica: tematicaElemento,
+            campo_modifica: campoScelto,
+            contenuto: contenuto,
+            email: email
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            alert("Integrazione inviata! Sarà applicata sulla mappa dopo la moderazione.");
+            box.remove();
+        })
+        .catch((err) => {
+            console.error("Errore invio integrazione:", err);
+            alert("Errore durante l'invio dell'integrazione.");
+            btnInvia.disabled = false;
+            btnInvia.innerText = "Invia integrazione";
+        });
+    };
 };
 
 const initialBounds = [
