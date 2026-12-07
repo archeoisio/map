@@ -255,15 +255,18 @@ customStyleTag.innerHTML = `
         }
     }
 
-    #feature-detail-panel.in-integrazione #detail-nav-controls {
+    #feature-detail-panel.in-integrazione #detail-nav-controls,
+    #feature-detail-panel.in-integrazione #detail-body-content {
         display: none !important;
     }
 
     #feature-detail-panel.in-integrazione {
-        height: auto !important;
-        min-height: 340px !important;
-        max-height: 82vh !important;
         overflow-y: auto !important;
+    }
+
+    #integrazione-form-box {
+        flex: 1 1 auto;
+        overflow-y: auto;
     }
 
     .int-email-row {
@@ -306,6 +309,7 @@ customStyleTag.innerHTML = `
         border-bottom: 1px solid #e1e1e1;
         padding-bottom: 4px;
         margin-bottom: 4px;
+        flex-shrink: 0;
     }
 
     .close-feature-btn {
@@ -616,7 +620,7 @@ window.renderDetailSlide = function() {
                 <button class="close-feature-btn" onclick="closeFeaturePanel()">✕</button>
             </div>
         </div>
-        <div style="flex-grow:1; overflow:hidden;">
+        <div id="detail-body-content" style="flex-grow:1; overflow:auto;">
             ${contentHtml}
         </div>
         ${navControls}
@@ -665,6 +669,8 @@ window.apriFormIntegrazioneScheda = function() {
         const boxAttuale = document.getElementById(formBoxId);
         if (boxAttuale) boxAttuale.remove();
         detailPanel.classList.remove('in-integrazione');
+        const bodyEl = document.getElementById('detail-body-content');
+        if (bodyEl) bodyEl.style.display = '';
         const navEl = document.getElementById('detail-nav-controls');
         if (navEl) navEl.style.display = 'flex';
     }
@@ -675,6 +681,8 @@ window.apriFormIntegrazioneScheda = function() {
     }
 
     detailPanel.classList.add('in-integrazione');
+    const bodyEl = document.getElementById('detail-body-content');
+    if (bodyEl) bodyEl.style.display = 'none';
     const navEl = document.getElementById('detail-nav-controls');
     if (navEl) navEl.style.display = 'none';
 
@@ -685,7 +693,7 @@ window.apriFormIntegrazioneScheda = function() {
     const box = document.createElement('div');
     box.id = formBoxId;
     box.style.cssText = `
-        margin-top: 8px;
+        margin-top: 4px;
         padding: 8px;
         background: #f4f6f9;
         border: 1px solid #cbd5e1;
@@ -717,7 +725,7 @@ window.apriFormIntegrazioneScheda = function() {
     `;
 
     detailPanel.appendChild(box);
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    detailPanel.scrollTop = 0;
 
     const selectCampo = document.getElementById('int-campo');
     const anteprimaEl = document.getElementById('int-valore-attuale');
