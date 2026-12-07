@@ -497,10 +497,7 @@ function showFeatureDetailsOnly(layer, tavoloName) {
     window.currentDetailExtraFields = extraFields;
     window.currentDetailTableData = { props, tavoloName };
 
-    renderDetailSlide();
-}
-
-window.renderDetailSlide = function() {
+ window.renderDetailSlide = function() {
     const detailPanel = document.getElementById('feature-detail-panel');
     if (!detailPanel) return;
 
@@ -598,7 +595,7 @@ window.renderDetailSlide = function() {
 
     const elementoId = props.ID || (selectedLayer && selectedLayer.feature && selectedLayer.feature.id) || '';
     const integraBtnHtml = elementoId
-        ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#ffffff; color:#000000; border:1px solid #e74c3c; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:bold; cursor:pointer;">✏️ Integra</button>`
+        ? `<button type="button" onclick="window.apriFormIntegrazioneScheda()" style="background:#ffffff; color:#000000; border:1px solid #e74c3c; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:bold; cursor:pointer;">✏️ Partecipa</button>`
         : '';
 
     detailPanel.innerHTML = `
