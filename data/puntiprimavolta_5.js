@@ -11,27 +11,6 @@ var json_puntiprimavolta_5 = {
     {
       "type": "Feature",
       "properties": {
-        "Data immissione": "2026-10-18T00:00:00.000Z",
-        "Nome": "Largo Plebiscito",
-        "Criticità": "Varco ZTL; aaaa",
-        "Proposta": "",
-        "Stato proposta": "Comitato CS",
-        "Tematica": "Servizi urbani",
-        "Quartiere": "",
-        "Allegato": "",
-        "ID": "segnalazione_181026_003"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          14.760113448410314,
-          40.68079798432331
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "Nome": "Metro Torrione",
         "Criticità": "Assenza collegamenti autobus",
         "Proposta": "Creare rete di trasporto circolare di collegamento",
