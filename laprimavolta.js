@@ -929,7 +929,7 @@ window.apriFormIntegrazioneScheda = function() {
             body: JSON.stringify(payload)
         })
         .then(() => {
-            alert("Integrazione inviata! Sarà applicata sulla mappa dopo la moderazione.");
+            alert("Integrazione inviata con successo! Ti invieremo una mail quando sarà visibile sulla mappa!");
             chiudiFormIntegrazione();
         })
         .catch((err) => {
@@ -1380,7 +1380,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         body: JSON.stringify(payload)
                     }).then(function() {
                         layer.closePopup();
-                        alert("Segnalazione inviata con successo! Sarà visibile sulla mappa dopo la moderazione.");
+                        alert("Segnalazione inviata con successo! Ti invieremo una mail quando sarà visibile sulla mappa.");
                         drawnItems.removeLayer(layer);
                     }).catch(function(error) {
                         console.error("Errore:", error);
