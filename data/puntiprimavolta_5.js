@@ -190,6 +190,27 @@ var json_puntiprimavolta_5 = {
           40.68079798432331
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Data immissione": "2026-12-08T14:30:05.000Z",
+        "Nome": "ffranco",
+        "Criticità": "aaa",
+        "Proposta": "",
+        "Stato proposta": "",
+        "Tematica": "Spazi pubblici",
+        "Quartiere": "Centro Storico",
+        "Allegato": "",
+        "ID": "segnalazione_081226_039"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.79256,
+          40.67076
+        ]
+      }
     }
   ]
 };
