@@ -13,7 +13,7 @@ var json_puntiprimavolta_5 = {
       "properties": {
         "Data immissione": "2026-10-18T00:00:00.000Z",
         "Nome": "Largo Plebiscito",
-        "Criticità": "Varco ZTL",
+        "Criticità": "Varco ZTL; aaaa",
         "Proposta": "",
         "Stato proposta": "Comitato CS",
         "Tematica": "Servizi urbani",
